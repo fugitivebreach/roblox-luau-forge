@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Liquid Glass generator for practical Roblox Luau systems: DataStore wrapper, remote validator, and rate limiter.">
+  <title>Roblox Luau Forge — archiveAntt</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root{--accent:#78f2c6;--accent-2:#71c9ff;--accent-3:#d2ff75}
+    .template-tabs{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px}.template-tab{border:1px solid rgba(255,255,255,.13);border-radius:999px;padding:9px 13px;background:rgba(255,255,255,.055);cursor:pointer;font-weight:800}.template-tab.active{border-color:color-mix(in srgb,var(--accent) 65%,white 5%);background:color-mix(in srgb,var(--accent) 16%,rgba(255,255,255,.06));box-shadow:0 0 24px color-mix(in srgb,var(--accent) 18%,transparent)}.code-output{min-height:560px;max-height:72vh;font-size:.82rem;white-space:pre}.usage-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}.usage-list li{display:flex;gap:10px;color:var(--soft);line-height:1.5}.usage-list li::before{content:counter(item,decimal-leading-zero);counter-increment:item;color:var(--accent);font-family:var(--mono);font-weight:800}.usage-list{counter-reset:item}
+  </style>
+</head>
+<body>
+  <span class="orb orb-a"></span><span class="orb orb-b"></span>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="https://archiveant.org" target="_blank" rel="noreferrer">
+        <span class="brand-mark">A/</span>
+        <span>archiveAntt<small>public tools</small></span>
+      </a>
+      <a class="glass-button" href="https://github.com/fugitivebreach/roblox-luau-forge" target="_blank" rel="noreferrer">Source</a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Liquid Glass utility 03</p>
+        <h1>Luau forge.</h1>
+        <p class="hero-copy">Generate practical Roblox server modules for the systems people repeatedly need in production: safe DataStore access, remote validation, and player rate limiting.</p>
+      </div>
+      <div class="hero-badge glass"><strong>3</strong><span>server-side templates</span></div>
+    </section>
+
+    <div class="grid">
+      <section class="glass-card span-5">
+        <div class="card-title">
+          <div><h2>Configuration</h2><p>Choose a module and tune the operational details before copying it into Studio.</p></div>
+          <span class="step-pill">luau</span>
+        </div>
+
+        <div class="template-tabs" role="tablist" aria-label="Luau module templates">
+          <button class="template-tab active" data-template="datastore" type="button">DataStore</button>
+          <button class="template-tab" data-template="remote" type="button">Remote guard</button>
+          <button class="template-tab" data-template="ratelimit" type="button">Rate limiter</button>
+        </div>
+
+        <div id="optionsPanel" class="field-grid"></div>
+        <div class="notice" id="templateNote" style="margin-top:16px"></div>
+      </section>
+
+      <section class="glass-card span-7">
+        <div class="card-title">
+          <div><h2>Generated module</h2><p id="moduleSummary">Server-side Luau module.</p></div>
+          <span class="status-pill"><span class="status-dot"></span> ready</span>
+        </div>
+        <pre class="output code-output" id="codeOutput"></pre>
+        <div class="button-row" style="margin-top:14px">
+          <button class="glass-button primary" id="copyCode" type="button">Copy Luau</button>
+          <button class="glass-button" id="downloadCode" type="button">Download .lua</button>
+        </div>
+      </section>
+
+      <section class="glass-card span-12">
+        <div class="card-title">
+          <div><h2>Deployment checklist</h2><p>Use the generated code as a production starting point, not a blind copy-paste.</p></div>
+          <span class="step-pill">ship carefully</span>
+        </div>
+        <ol class="usage-list">
+          <li>Create a ModuleScript in <strong>ServerScriptService</strong> and paste the generated module into it.</li>
+          <li>Enable Studio API access for DataStore testing, then test with a private place before production.</li>
+          <li>Keep validation and rate limiting on the server. Client-side checks are user experience, never security.</li>
+          <li>Adapt table schemas, action names, logging, and error handling to your game instead of exposing generic errors to exploiters.</li>
+          <li>Load test failure paths: Studio API throttling, malformed payloads, player leave during save, and repeated remote calls.</li>
+        </ol>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <span>Built by archiveAntt for Roblox system builders and server-side engineers.</span>
+      <span><a href="https://archiveant.org">portfolio</a> · <a href="https://github.com/fugitivebreach">github</a></span>
+    </footer>
+  </main>
+  <div class="toast glass" id="toast">Copied.</div>
+  <script src="app.js"></script>
+</body>
+</html>
